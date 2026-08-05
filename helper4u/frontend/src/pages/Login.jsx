@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { LogIn, ShieldCheck } from "lucide-react";
 
 // Replace this with your actual Render backend URL
-const API_URL = "YOUR_RENDER_BACKEND_URL";
+const API_URL = "https://helper4u-v2sr.onrender.com";
 
 export default function Login() {
   const [email, setEmail] = useState("");
