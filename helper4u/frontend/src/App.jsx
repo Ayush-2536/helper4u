@@ -8,6 +8,7 @@ import HelpersList from './pages/HelpersList';
 import Dashboard from './pages/Dashboard';
 import Register from './pages/Register';
 import Login from './pages/Login';
+import JoinHelper from "./pages/JoinHelper";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -19,6 +20,7 @@ function AnimatedRoutes() {
         <Route path="/dashboard" element={<PageFade><Dashboard /></PageFade>} />
         <Route path="/register" element={<PageFade><Register /></PageFade>} />
         <Route path="/login" element={<PageFade><Login /></PageFade>} />
+        <Route path="/join-helper" element={<JoinHelper />} />
       </Routes>
     </AnimatePresence>
   );
