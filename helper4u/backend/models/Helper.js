@@ -36,6 +36,32 @@ const HelperSchema = new mongoose.Schema({
     enum: ['Available', 'Busy', 'On Leave'], 
     default: 'Available' 
   },
+  documentUrl: { type: String, default: '' },
+
+aadhaarFront: {
+  type: String,
+  default: "",
+},
+
+aadhaarBack: {
+  type: String,
+  default: "",
+},
+
+selfie: {
+  type: String,
+  default: "",
+},
+
+experienceCertificate: {
+  type: String,
+  default: "",
+},
+
+policeVerification: {
+  type: String,
+  default: "",
+},
   rating: { type: Number, default: 4.8 },
   reviewCount: { type: Number, default: 12 },
   completedJobsCount: { type: Number, default: 0 }
