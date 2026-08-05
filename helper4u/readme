@@ -1,0 +1,183 @@
+Helper4U - Maid & Nanny Service Management Platform
+Helper4U is a MERN stack (MongoDB, Express.js, React.js, Node.js) web application designed to streamline, digitize, and formalize the sourcing, verification, and engagement of domestic workers (maids, cooks, babysitters, nannies, and caregivers).
+
+Table of Contents
+Features
+
+Tech Stack
+
+Project Structure
+
+Prerequisites
+
+Installation & Setup
+
+1. Clone the Repository
+
+2. Backend Setup
+
+3. Frontend Setup
+
+Environment Variables
+
+API Endpoints
+
+Troubleshooting
+
+License
+
+Features
+Household / Employer Module
+Account Management: User registration and JWT-based authentication.
+
+Helper Search & Filtering: Filter available helpers by service category, shift duration, and area pincode.
+
+Helper Profile Inspection: View experience, skill tags, hourly/monthly rates, and verification status.
+
+Booking System: Submit service booking requests with specified start dates and durations.
+
+Dashboard: Monitor booking status (Pending, Accepted, Rejected).
+
+Helper Module
+Professional Onboarding: Create profiles detailing skill sets, operational hours, experience, and pricing.
+
+Identity Verification Flow: Upload background credentials for administrative review.
+
+Request Management: Accept or reject incoming service booking requests from households.
+
+Availability Toggle: Set real-time operational status (Available, Busy, On Leave).
+
+Admin Module
+Verification Workspace: Inspect uploaded background credentials and mark profiles as verified or rejected.
+
+User & Booking Auditing: Monitor platform-wide metrics, active bookings, and user accounts.
+
+Tech Stack
+Frontend: React.js (v18), Vite, Tailwind CSS, Lucide React, Axios, React Router (v6)
+
+Backend: Node.js, Express.js
+
+Database: MongoDB, Mongoose ODM
+
+Authentication: JSON Web Tokens (JWT), Bcrypt.js
+
+Project Structure
+Plaintext
+helper4u-platform/
+├── backend/
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── models/
+│   │   ├── Booking.js
+│   │   ├── Helper.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── bookingRoutes.js
+│   │   └── helperRoutes.js
+│   ├── .env
+│   ├── package.json
+│   └── server.js
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── HelperCard.jsx
+    │   │   └── Navbar.jsx
+    │   ├── pages/
+    │   │   ├── Dashboard.jsx
+    │   │   ├── HelpersList.jsx
+    │   │   ├── Home.jsx
+    │   │   ├── Login.jsx
+    │   │   └── Register.jsx
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    ├── package.json
+    └── tailwind.config.js
+Prerequisites
+Before running the application, ensure you have the following installed locally:
+
+Node.js (v18.0.0 or higher)
+
+npm (v9.0.0 or higher)
+
+MongoDB Community Server running locally on port 27017 or a MongoDB Atlas URI.
+
+Installation & Setup
+1. Clone the Repository
+Bash
+git clone https://github.com/your-username/helper4u-platform.git
+cd helper4u-platform
+2. Backend Setup
+Navigate to the backend directory:
+
+Bash
+cd backend
+Install dependencies:
+
+Bash
+npm install
+Create a .env file in the backend/ folder (refer to Environment Variables).
+
+Start the backend development server:
+
+Bash
+npm run dev
+The server will start on http://localhost:5000.
+
+3. Frontend Setup
+Open a new terminal window and navigate to the frontend directory:
+
+Bash
+cd frontend
+Install dependencies:
+
+Bash
+npm install
+Start the Vite development server:
+
+Bash
+npm run dev
+The client will start on http://localhost:5173.
+
+Environment Variables
+Create a .env file inside the backend directory with the following variables:
+
+Code snippet
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/helper4u_db
+JWT_SECRET=your_jwt_secret_key_here
+API Endpoints
+Authentication (/api/auth)
+POST /api/auth/register - Register a new Household or Helper account.
+
+POST /api/auth/login - Authenticate user and return JWT.
+
+Helper Management (/api/helpers)
+GET /api/helpers - Retrieve filtered list of helpers (Query parameters: category, pincode, shiftType, isVerified).
+
+GET /api/helpers/:id - Retrieve detailed profile for a specific helper.
+
+PUT /api/helpers/verify/:id - Admin route to update helper verification status (Approved/Rejected).
+
+Booking Operations (/api/bookings)
+POST /api/bookings - Submit a new service booking request (Requires Auth token).
+
+GET /api/bookings/my-bookings - Fetch user-specific bookings (Requires Auth token).
+
+PUT /api/bookings/:id/status - Update booking status (Accepted, Rejected, Completed, Cancelled).
+
+Troubleshooting
+Tailwind @tailwind Warnings in VS Code
+If your editor flags @tailwind base; or @tailwind utilities; with Unknown at-rule warnings in index.css:
+
+Add "css.lint.unknownAtRules": "ignore" to your VS Code .vscode/settings.json.
+
+This warning is cosmetic and does not affect the build process.
+
+MongoDB Connection Errors
+Ensure your MongoDB daemon is running locally:
+
+Bash
+mongod
+Or verify that your MONGO_URI string in .env points to an active database cluster.
