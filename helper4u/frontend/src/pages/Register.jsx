@@ -32,7 +32,7 @@ export default function Register() {
     if (avatarFile) data.append('avatar', avatarFile);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/register', data, {
+      const res = await axios.post('https://helper4u-v2sr.onrender.com/api/auth/register', data, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       localStorage.setItem('token', res.data.token);
